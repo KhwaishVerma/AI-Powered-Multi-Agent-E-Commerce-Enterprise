@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Multi-Agent E-Commerce Enterprise</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand"><span>AI</span> Enterprise</div>
+    <div class="subtitle">MULTI-AGENT E-COMMERCE SYSTEM</div>
+    <button class="nav active" data-section="overview"><span>⌂</span> Overview</button>
+    <button class="nav" data-section="orders"><span>◉</span> Orders</button>
+    <button class="nav" data-section="inventory"><span>▣</span> Inventory</button>
+    <button class="nav" data-section="customers"><span>◆</span> Customers <em>Step 4</em></button>
+    <button class="nav" data-section="dataset"><span>▤</span> Dataset</button>
+    <button class="nav" data-section="logistics"><span>↗</span> Logistics <em>Step 11</em></button>
+    <button class="nav" data-section="agents"><span>⚙</span> AI Agents <em>Step 9</em></button>
+    <button class="nav" data-section="analytics"><span>◈</span> ML Analytics <em>Step 6</em></button>
+    <button class="nav" data-section="optimization"><span>↯</span> Optimization <em>Step 7</em></button>
+    <button class="nav" data-section="risk"><span>⚠</span> Risk Center <em>Step 8</em></button>
+        <button class="nav" data-section="demand"><span>↯</span> Demand Intelligence <em>Step 10</em></button>
+    <div class="side-footer"><span class="online-dot"></span> Dataset connected<div id="dataset-meta">Checking dataset...</div></div>
+</aside>
+
+<main class="main">
+    <header class="topbar">
+        <div>
+            <div class="eyebrow">ENTERPRISE INTELLIGENCE</div>
+            <h1>AI-Powered Multi-Agent E-Commerce</h1>
+            <p id="page-subtitle">Step 3 — live orders and inventory intelligence</p>
+        </div>
+        <div class="status" id="dashboard-status"><span></span> Connecting...</div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="section active-section">
+        <section class="kpis">
+            <div class="kpi"><div class="kpi-icon">◉</div><div><label>Total Orders</label><strong id="total-orders">—</strong><small>Current dataset</small></div></div>
+            <div class="kpi"><div class="kpi-icon">★</div><div><label>Customer Satisfaction</label><strong id="avg-satisfaction">—</strong><small>Average score</small></div></div>
+            <div class="kpi"><div class="kpi-icon">◷</div><div><label>Average Delivery</label><strong id="avg-delivery">—</strong><small>Days per order</small></div></div>
+            <div class="kpi"><div class="kpi-icon">₹</div><div><label>Total Logistics Cost</label><strong id="logistics-cost">—</strong><small>All records</small></div></div>
+            <div class="kpi"><div class="kpi-icon">↩</div><div><label>Return Probability</label><strong id="avg-return">—</strong><small>Dataset average</small></div></div>
+            <div class="kpi"><div class="kpi-icon">♻</div><div><label>Sustainability Score</label><strong id="avg-sustainability">—</strong><small>Average score</small></div></div>
+            <div class="kpi"><div class="kpi-icon">CO₂</div><div><label>Carbon Emission</label><strong id="avg-carbon">—</strong><small>Average kg/order</small></div></div>
+            <div class="kpi"><div class="kpi-icon">↔</div><div><label>Avg Shipping Distance</label><strong id="avg-distance">—</strong><small>km per order</small></div></div>
+        </section>
+        <div class="grid two">
+            <section class="panel"><div class="panel-head"><div><h2>Delivery-Time Distribution</h2><p>Actual order counts by delivery duration</p></div></div><div class="chart"><canvas id="deliveryChart"></canvas></div></section>
+            <section class="panel"><div class="panel-head"><div><h2>Orders by Product Category</h2><p>Record count in the current dataset</p></div></div><div class="chart"><canvas id="categoryChart"></canvas></div></section>
+        </div>
+        <div class="grid two">
+            <section class="panel"><div class="panel-head"><div><h2>Shipping Distance vs Logistics Cost</h2><p>Dataset-backed operational relationship</p></div></div><div class="chart"><canvas id="logisticsChart"></canvas></div></section>
+            <section class="panel"><div class="panel-head"><div><h2>Customer Satisfaction vs Return Probability</h2><p>Descriptive relationship from the dataset</p></div></div><div class="chart"><canvas id="satisfactionChart"></canvas></div></section>
+        </div>
+        <div class="grid two">
+            <section class="panel"><div class="panel-head"><div><h2>Dataset Insights</h2><p>Automatically calculated observations</p></div></div><div class="insight-grid">
+                <div class="insight"><span>Most frequent category</span><strong id="top-category">—</strong><small id="top-category-count">—</small></div>
+                <div class="insight"><span>Most common delivery</span><strong id="common-delivery">—</strong><small>Mode of Delivery_Time</small></div>
+                <div class="insight"><span>Most represented warehouse</span><strong id="top-warehouse">—</strong><small>Highest record count</small></div>
+                <div class="insight"><span>Highest order-value category</span><strong id="top-value-category">—</strong><small id="top-value-amount">—</small></div>
+            </div></section>
+            <section class="panel"><div class="panel-head"><div><h2>Operational Context</h2><p>Current categorical distributions</p></div></div><div class="mini-bars"><div class="mini-section"><h3>Traffic</h3><div id="traffic-bars"></div></div><div class="mini-section"><h3>Weather</h3><div id="weather-bars"></div></div></div></section>
+        </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="orders" class="section">
+        <div class="section-title"><div><div class="eyebrow">ORDER MANAGEMENT</div><h2>Enterprise Orders</h2><p>Search, filter and inspect records from the project dataset.</p></div><div class="result-count" id="order-count">—</div></div>
+        <section class="panel filters">
+            <div class="filter-field search-field"><label>Search Order / Customer</label><input id="order-search" type="text" placeholder="e.g. ORD-001 or customer ID"></div>
+            <div class="filter-field"><label>Status</label><select id="order-status"><option value="">All statuses</option></select></div>
+            <div class="filter-field"><label>Category</label><select id="order-category"><option value="">All categories</option></select></div>
+            <div class="filter-field"><label>Warehouse</label><select id="order-warehouse"><option value="">All warehouses</option></select></div>
+            <button class="primary-btn" id="apply-order-filters">Apply Filters</button>
+            <button class="secondary-btn" id="clear-order-filters">Clear</button>
+        </section>
+        <section class="panel table-panel">
+            <div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Category</th><th>Qty</th><th>Order Value</th><th>Warehouse</th><th>Delivery</th><th>Status</th><th>Risk</th><th></th></tr></thead><tbody id="orders-body"><tr><td colspan="10" class="empty">Loading orders...</td></tr></tbody></table></div>
+            <div class="pagination"><button id="prev-page">← Previous</button><span id="page-info">Page 1</span><button id="next-page">Next →</button></div>
+        </section>
+    </section>
+
+    <!-- INVENTORY -->
+    <section id="inventory" class="section">
+        <div class="section-title"><div><div class="eyebrow">INVENTORY INTELLIGENCE</div><h2>Warehouse & Inventory</h2><p>Warehouse-level inventory, demand and utilization calculated from the dataset.</p></div></div>
+        <section class="kpis inventory-kpis">
+            <div class="kpi"><div class="kpi-icon">▣</div><div><label>Warehouses</label><strong id="inv-warehouses">—</strong><small>Represented in dataset</small></div></div>
+            <div class="kpi"><div class="kpi-icon">◫</div><div><label>Total Inventory</label><strong id="inv-total">—</strong><small>Sum of inventory levels</small></div></div>
+            <div class="kpi"><div class="kpi-icon">↗</div><div><label>Total Order Quantity</label><strong id="inv-quantity">—</strong><small>Across all records</small></div></div>
+            <div class="kpi"><div class="kpi-icon">%</div><div><label>Avg Warehouse Utilization</label><strong id="inv-utilization">—</strong><small>Dataset average</small></div></div>
+        </section>
+        <section class="panel table-panel"><div class="panel-head"><div><h2>Warehouse Intelligence</h2><p>Aggregated operational view. Click a warehouse for detail.</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Warehouse</th><th>Inventory</th><th>Order Qty</th><th>Demand Index</th><th>Utilization</th><th>Avg Delivery</th><th>Avg Logistics Cost</th><th>Pressure</th><th>Status</th><th></th></tr></thead><tbody id="inventory-body"><tr><td colspan="10" class="empty">Loading inventory...</td></tr></tbody></table></div>
+        </section>
+        <section class="panel inventory-detail" id="inventory-detail"><div class="empty">Select a warehouse to view detailed inventory context.</div></section>
+    </section>
+
+    <!-- CUSTOMER INTELLIGENCE -->
+    <section id="customers" class="section">
+      <div class="page-header"><div><div class="eyebrow">CUSTOMER INTELLIGENCE</div><h1>Customer Behaviour Intelligence</h1><p>K-Means segmentation connected directly to the project dataset.</p></div><div class="header-actions"><button class="secondary-btn" onclick="exportReport('customer-intelligence')">Export Customer Report PDF</button><div class="section-badge">STEP 4 · K-MEANS</div></div></div>
+      <div class="panel"><div class="panel-header"><div><h2>Segmentation Overview</h2><p id="clusterSummary">Loading customer clusters...</p></div></div><div id="customerClusters" class="cluster-grid"></div></div>
+      <div class="panel"><div class="panel-header"><div><h2>Method & Interpretation</h2></div></div><div class="analysis-notes"><p><b>Method:</b> K-Means clustering after standardization.</p><p><b>Variables:</b> Customer Demand Index, Order Quantity, Order Value, Product Price, Discount Percentage and Return Probability.</p><p><b>Important:</b> cluster numbers are identifiers, not rankings. Interpret segments from their calculated centroid values.</p><p><b>Dataset connection:</b> the analysis runs on the same <code>dataset.csv</code> used by the rest of the dashboard.</p></div></div>
+    </section>
+    <!-- CONNECTED DATASET -->
+    <section id="dataset" class="section">
+      <div class="page-header"><div><div class="eyebrow">DATA SOURCE</div><h1>Connected Dataset</h1><p>Live preview of the exact dataset powering the dashboard analytics.</p></div><div class="header-actions"><button class="secondary-btn" onclick="exportReport('dataset')">Export Dataset Report PDF</button><button class="primary-btn" onclick="exportAllReports()">Export All Reports</button></div></div>
+      <div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">SOURCE</div><div class="kpi-value" id="dsSource">—</div><div class="kpi-sub">Connected file</div></div><div class="kpi-card"><div class="kpi-label">RECORDS</div><div class="kpi-value" id="dsRows">—</div><div class="kpi-sub">Dataset rows</div></div><div class="kpi-card"><div class="kpi-label">FIELDS</div><div class="kpi-value" id="dsCols">—</div><div class="kpi-sub">Dataset columns</div></div><div class="kpi-card"><div class="kpi-label">STATUS</div><div class="kpi-value" id="dsStatus">Connected</div><div class="kpi-sub">Flask data service</div></div></div>
+      <div class="panel"><div class="panel-header"><div><h2>Dataset Preview</h2><p>First 20 records. Scroll horizontally to inspect all 25 connected fields.</p></div></div><div class="table-wrap dataset-preview-wrap"><table class="data-table compact"><thead id="datasetHead"></thead><tbody id="datasetBody"></tbody></table></div></div>
+      <div class="panel"><div class="panel-header"><div><h2>Connected Fields</h2></div></div><div id="datasetFields" class="variable-list"></div></div>
+    </section>
+    <section id="logistics" class="section">
+<div class="page-header"><div><h1>Logistics & Route Intelligence</h1><p>Dijkstra-based route planning over a transparent warehouse logistics network.</p></div><div class="section-badge">ROUTE PLANNING · STEP 11</div></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">WAREHOUSES</div><div class="kpi-value" id="routeWarehouses">—</div><div class="kpi-sub">Network nodes</div></div>
+<div class="kpi-card"><div class="kpi-label">NETWORK EDGES</div><div class="kpi-value" id="routeEdges">—</div><div class="kpi-sub">Simulated connections</div></div>
+<div class="kpi-card"><div class="kpi-label">AVG DISTANCE</div><div class="kpi-value" id="routeDistance">—</div><div class="kpi-sub">km per order</div></div>
+<div class="kpi-card"><div class="kpi-label">AVG LOGISTICS COST</div><div class="kpi-value" id="routeCost">—</div><div class="kpi-sub">Dataset average</div></div>
+</div>
+<div class="two-column">
+<div class="panel"><div class="panel-header"><div><h2>Optimized Warehouse Routes</h2><p>Shortest route from each warehouse to the enterprise fulfillment hub.</p></div></div><div class="table-wrap"><table class="data-table compact"><thead><tr><th>Warehouse</th><th>Route</th><th>Hops</th><th>Route Score</th><th>Traffic</th><th>Weather</th><th>Delivery</th></tr></thead><tbody id="routeTable"></tbody></table></div></div>
+<div class="panel"><div class="panel-header"><div><h2>Route Planner</h2><p>Select a warehouse to inspect its calculated route.</p></div></div><div class="prediction-form route-form"><label>Warehouse<select id="routeWarehouse"></select></label></div><div id="routeResult" class="prediction-result">Loading route intelligence...</div></div>
+</div>
+<div class="panel"><div class="panel-header"><div><h2>Routing Method & Scope</h2></div></div><div class="analysis-notes" id="routeNote">Loading...</div></div>
+</section>
+    <section id="agents" class="section">
+<div class="page-header"><div><div class="eyebrow">MULTI-AGENT ORCHESTRATION</div><h1>AI Agent Center</h1><p>Unified enterprise view combining the implemented analytics signals with the project's multi-agent architecture.</p></div><div class="section-badge">STEP 9 · AGENT CENTER</div></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">AGENTS</div><div class="kpi-value" id="agentCount">—</div><div class="kpi-sub">Project agent architecture</div></div>
+<div class="kpi-card"><div class="kpi-label">OPERATIONAL SIGNALS</div><div class="kpi-value" id="agentOperational">—</div><div class="kpi-sub">Dataset-backed modules</div></div>
+<div class="kpi-card"><div class="kpi-label">AVG RISK</div><div class="kpi-value" id="agentRisk">—</div><div class="kpi-sub">Composite project score</div></div>
+<div class="kpi-card"><div class="kpi-label">AVG DELIVERY</div><div class="kpi-value" id="agentDelivery">—</div><div class="kpi-sub">Days per transaction</div></div>
+</div>
+<div class="panel"><div class="panel-header"><div><h2>Agent Network</h2><p>Each agent is mapped to the project domain and the data/analytics signal currently available in the dashboard.</p></div></div><div id="agentGrid" class="agent-grid">Loading...</div></div>
+<div class="two-column">
+<div class="panel"><div class="panel-header"><div><h2>Coordinator Order Analysis</h2><p>Select an order to pass it through the implemented analytics signals.</p></div></div>
+<div class="prediction-form"><label>Order ID<input id="agentOrderId" type="text" placeholder="Enter Order_ID"></label></div><button class="primary-btn" onclick="analyzeAgentOrder()">Run Coordinator Analysis</button><div id="agentOrderResult" class="agent-result">Enter an Order ID to begin.</div></div>
+<div class="panel"><div class="panel-header"><div><h2>Enterprise Signal Snapshot</h2><p>Current dataset-level signals supplied to the coordinator.</p></div></div><div id="agentSignals" class="risk-summary-grid">Loading...</div></div>
+</div>
+<div class="panel"><div class="panel-header"><div><h2>Agent Coordination Flow</h2><p>Illustrative project flow for a fulfillment decision.</p></div></div><div class="agent-flow"><span>Customer Order</span><b>→</b><span>Order Fulfillment</span><b>→</b><span>Inventory</span><b>→</b><span>Logistics / Route</span><b>→</b><span>Risk + Sustainability</span><b>→</b><span>Coordinator</span><b>→</b><span>Enterprise Admin</span></div></div>
+<div class="panel"><div class="panel-header"><div><h2>Architecture Note</h2></div></div><div class="analysis-notes" id="agentNote">Loading...</div></div>
+</section>
+    <section id="analytics" class="section">
+<div class="page-header"><div><div class="eyebrow">STATISTICAL INTELLIGENCE</div><h1>Factor Analysis</h1><p>Exploratory factor analysis on 16 continuous project variables, using two rotated factors for dashboard interpretation.</p></div><div class="section-badge">STEP 6 · FACTOR ANALYSIS</div></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">KMO</div><div class="kpi-value" id="faKmo">—</div><div class="kpi-sub">Sampling adequacy</div></div>
+<div class="kpi-card"><div class="kpi-label">BARTLETT χ²</div><div class="kpi-value" id="faBartlett">—</div><div class="kpi-sub" id="faBartlettSub">Loading...</div></div>
+<div class="kpi-card"><div class="kpi-label">FACTOR 1</div><div class="kpi-value" id="faVar1">—</div><div class="kpi-sub">Variance explained</div></div>
+<div class="kpi-card"><div class="kpi-label">FACTOR 2</div><div class="kpi-value" id="faVar2">—</div><div class="kpi-sub">Variance explained</div></div>
+</div>
+<div class="two-column">
+<div class="panel"><div class="panel-header"><div><h2>Correlation Matrix</h2><p>Relationships among the numerical variables used for factor analysis.</p></div></div><div class="analysis-image"><img id="faCorrelation" alt="Factor analysis correlation matrix"></div></div>
+<div class="panel"><div class="panel-header"><div><h2>Scree Plot</h2><p>Eigenvalue profile; the dashboard retains two factors to align with the project's factor-analysis presentation.</p></div></div><div class="analysis-image"><img id="faScree" alt="Factor analysis scree plot"></div></div>
+</div>
+<div class="panel"><div class="panel-header"><div><h2>Rotated Factor Loadings</h2><p>Higher absolute loadings indicate stronger association between a variable and the factor.</p></div></div><div class="table-wrap"><table class="data-table compact"><thead><tr><th>Variable</th><th>Factor 1</th><th>Factor 2</th><th>Communality</th></tr></thead><tbody id="faLoadings"></tbody></table></div></div>
+<div class="two-column">
+<div class="panel"><div class="panel-header"><div><h2>Loading Map</h2><p>Variables plotted in the two-factor loading space.</p></div></div><div class="analysis-image"><img id="faLoadingsImage" alt="Rotated factor loading plot"></div></div>
+<div class="panel"><div class="panel-header"><div><h2>Interpretation Notes</h2></div></div><div class="analysis-notes" id="faNotes">Loading...</div></div>
+</div>
+</section>
+    <section id="optimization" class="section">
+<div class="page-header"><div><div class="eyebrow">OPTIMIZATION INTELLIGENCE</div><h1>Search & Optimization</h1><p>Hill Climbing and Genetic Algorithm views connected to the e-commerce warehouse decision layer.</p></div><div class="header-actions"><button class="secondary-btn" onclick="exportReport('optimization')">Export Optimization PDF</button><button class="secondary-btn" onclick="exportReport('genetic-algorithm')">Export GA PDF</button><div class="section-badge">STEP 7 · OPTIMIZATION</div></div></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">HILL CLIMBING</div><div class="kpi-value" id="hcBest">—</div><div class="kpi-sub" id="hcPath">Loading...</div></div>
+<div class="kpi-card"><div class="kpi-label">GA BEST FITNESS</div><div class="kpi-value" id="gaBest">—</div><div class="kpi-sub">Warehouse allocation plan</div></div>
+<div class="kpi-card"><div class="kpi-label">GA POPULATION</div><div class="kpi-value" id="gaPopulation">—</div><div class="kpi-sub" id="gaGenerations">Loading...</div></div>
+<div class="kpi-card"><div class="kpi-label">ALLOCATION SLOTS</div><div class="kpi-value" id="gaSlots">12</div><div class="kpi-sub">Chromosome length</div></div>
+</div>
+<div class="two-column">
+<div class="panel"><div class="panel-header"><div><h2>Hill Climbing Search</h2><p>Project/report-aligned warehouse-selection state space.</p></div></div><div class="table-wrap"><table class="data-table compact"><thead><tr><th>State</th><th>Inventory</th><th>Utilization</th><th>Delivery</th><th>Cost</th><th>Sustainability</th><th>Fitness</th></tr></thead><tbody id="hcStates"></tbody></table></div><div class="optimization-note"><b>Method Note</b><div id="hcNote">Loading...</div></div></div>
+<div class="panel"><div class="panel-header"><div><h2>Genetic Algorithm</h2><p>Dataset-backed warehouse allocation optimization.</p></div></div><div class="table-wrap"><table class="data-table compact"><thead><tr><th>Warehouse</th><th>Slots</th><th>Share</th><th>Fitness</th><th>Delivery</th><th>Cost</th><th>Sustainability</th></tr></thead><tbody id="gaAllocation"></tbody></table></div><div class="optimization-note"><b>Method Note</b><div id="gaNote">Loading...</div></div></div>
+</div>
+<div class="panel"><div class="panel-header"><div><h2>Genetic Algorithm Fitness Progress</h2><p>Best fitness recorded at each generation.</p></div></div><div class="optimization-chart-wrap"><canvas id="gaFitnessChart"></canvas></div></div>
+</section>
+
+    <section id="risk" class="section">
+<div class="page-header"><div><div class="eyebrow">RISK & SUSTAINABILITY INTELLIGENCE</div><h1>Risk Center</h1><p>Dataset-backed operational risk prioritization with descriptive sustainability monitoring.</p></div><div class="section-badge">STEP 8 · RISK CENTER</div></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">HIGH-RISK ORDERS</div><div class="kpi-value" id="riskHigh">—</div><div class="kpi-sub" id="riskHighSub">Loading...</div></div>
+<div class="kpi-card"><div class="kpi-label">AVG RISK SCORE</div><div class="kpi-value" id="riskAvg">—</div><div class="kpi-sub">Composite 0–100 score</div></div>
+<div class="kpi-card"><div class="kpi-label">SUSTAINABILITY</div><div class="kpi-value" id="riskSustain">—</div><div class="kpi-sub">Average dataset score</div></div>
+<div class="kpi-card"><div class="kpi-label">AVG CARBON</div><div class="kpi-value" id="riskCarbon">—</div><div class="kpi-sub">kg per transaction record</div></div>
+</div>
+<div class="two-column">
+<div class="panel"><div class="panel-header"><div><h2>Risk Distribution</h2><p>Orders grouped by composite operational risk level.</p></div></div><div class="risk-chart-wrap"><canvas id="riskDistributionChart"></canvas></div></div>
+<div class="panel"><div class="panel-header"><div><h2>Risk Score Components</h2><p>Weights used by the dashboard heuristic.</p></div></div><div id="riskComponents" class="feature-list">Loading...</div></div>
+</div>
+<div class="panel"><div class="panel-header"><div><h2>Highest-Priority Orders</h2><p>Top records by calculated risk score; use these for operational review.</p></div></div><div class="table-wrap"><table class="data-table compact"><thead><tr><th>Order</th><th>Customer</th><th>Warehouse</th><th>Category</th><th>Risk</th><th>Level</th><th>Fraud</th><th>Return</th><th>Delivery</th></tr></thead><tbody id="riskOrders"></tbody></table></div></div>
+<div class="two-column">
+<div class="panel"><div class="panel-header"><div><h2>Warehouse Risk Summary</h2><p>Average risk and high-risk record count by warehouse.</p></div></div><div class="table-wrap"><table class="data-table compact"><thead><tr><th>Warehouse</th><th>Orders</th><th>Avg Risk</th><th>High Risk</th><th>Fraud</th><th>Delivery</th></tr></thead><tbody id="riskWarehouses"></tbody></table></div></div>
+<div class="panel"><div class="panel-header"><div><h2>Sustainability Monitor</h2><p>Descriptive environmental indicators from the project dataset.</p></div></div><div id="sustainabilityMetrics" class="risk-summary-grid"></div></div>
+</div>
+<div class="panel"><div class="panel-header"><div><h2>Method Note</h2></div></div><div class="analysis-notes" id="riskNote">Loading...</div></div>
+</section>
+
+<section id="demand" class="section">
+<div class="page-header"><div><div class="eyebrow">DEMAND & PRICING INTELLIGENCE</div><h1>Demand Intelligence</h1><p>Supervised estimation of Customer Demand Index with operational action signals.</p></div><div class="section-badge">STEP 10 · DEMAND</div></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">R²</div><div class="kpi-value" id="demandR2">—</div><div class="kpi-sub">Held-out test set</div></div>
+<div class="kpi-card"><div class="kpi-label">MAE</div><div class="kpi-value" id="demandMAE">—</div><div class="kpi-sub">Demand-index error</div></div>
+<div class="kpi-card"><div class="kpi-label">RMSE</div><div class="kpi-value" id="demandRMSE">—</div><div class="kpi-sub">Held-out test set</div></div>
+<div class="kpi-card"><div class="kpi-label">MODEL INPUTS</div><div class="kpi-value" id="demandFeatureCount">—</div><div class="kpi-sub">Operational variables</div></div>
+</div>
+<div class="two-column">
+<div class="panel"><div class="panel-header"><div><h2>Demand Feature Importance</h2><p>Random Forest contribution to Customer Demand Index estimation.</p></div></div><div id="demandFeatures" class="feature-list">Loading...</div></div>
+<div class="panel"><div class="panel-header"><div><h2>Method & Scope</h2></div></div><div class="analysis-notes" id="demandNote">Loading...</div></div>
+</div>
+<div class="panel"><div class="panel-header"><div><h2>Demand Estimator</h2><p>Enter the operational values used by the model to estimate Customer Demand Index.</p></div></div>
+<div class="prediction-form demand-form" id="demandForm"></div><button class="primary-btn" onclick="predictDemand()">Estimate Demand</button><div id="demandPrediction" class="prediction-result">Enter values and run the model.</div></div>
+</section>
+
+<section id="decision-tree" class="section">
+<div class="page-header"><div><h1>Decision Tree Intelligence</h1><p>Delivery-category classification trained on the project dataset.</p></div><div class="section-badge">DECISION TREE · DEPTH 4</div></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">MODEL ACCURACY</div><div class="kpi-value" id="dtAccuracy">—</div><div class="kpi-sub">20% stratified test split</div></div>
+<div class="kpi-card"><div class="kpi-label">TARGET</div><div class="kpi-value">3</div><div class="kpi-sub">Fast · Medium · Slow</div></div>
+<div class="kpi-card"><div class="kpi-label">TEST RECORDS</div><div class="kpi-value">200</div><div class="kpi-sub">Held-out records</div></div>
+</div>
+<div class="two-column">
+<div class="panel"><div class="panel-header"><div><h2>Feature Importance</h2><p>Variables contributing to delivery-category classification.</p></div></div><div id="dtFeatures" class="feature-list">Loading...</div></div>
+<div class="panel"><div class="panel-header"><div><h2>Confusion Matrix</h2><p>Actual versus predicted classes.</p></div></div><div class="table-wrap"><table class="data-table compact"><thead><tr><th></th><th>Pred. Fast</th><th>Pred. Medium</th><th>Pred. Slow</th></tr></thead><tbody id="dtMatrix"></tbody></table></div></div>
+</div>
+<div class="panel"><div class="panel-header"><div><h2>Delivery Category Predictor</h2><p>Run the trained model using the five dominant project variables.</p></div></div>
+<div class="prediction-form">
+<label>Shipping Distance (km)<input id="dtDistance" type="number" step="0.1" value="500"></label>
+<label>Customer Satisfaction<input id="dtSatisfaction" type="number" step="0.01" value="4"></label>
+<label>Carbon Emission (kg)<input id="dtCarbon" type="number" step="0.01" value="15"></label>
+<label>Customer Demand Index<input id="dtDemand" type="number" step="0.01" value="0.5"></label>
+<label>Warehouse Utilization<input id="dtUtilization" type="number" step="0.1" value="50"></label>
+</div><button class="primary-btn" onclick="predictDelivery()">Predict Delivery Category</button><div id="dtPrediction" class="prediction-result">Enter values and run the model.</div></div>
+<div class="panel"><div class="panel-header"><div><h2>Decision Tree Structure</h2><p>Visualization of the trained model.</p></div></div><div class="tree-image-wrap"><img src="/static/images/decision_tree.png" alt="Decision Tree"></div></div>
+</section>
+</main>
+
+<div class="modal hidden" id="order-modal"><div class="modal-card"><button class="modal-close" id="close-order">×</button><div class="eyebrow">ORDER INTELLIGENCE</div><h2 id="modal-order-id">Order</h2><div class="detail-grid" id="order-detail-grid"></div></div></div>
+<div class="modal hidden" id="inventory-modal"><div class="modal-card"><button class="modal-close" id="close-inventory">×</button><div class="eyebrow">WAREHOUSE INTELLIGENCE</div><h2 id="modal-warehouse-id">Warehouse</h2><div class="detail-grid" id="inventory-detail-grid"></div></div></div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

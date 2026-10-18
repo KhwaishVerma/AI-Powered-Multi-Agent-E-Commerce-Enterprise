@@ -1,0 +1,28 @@
+|--- Shipping_Distance_km <= 526.40
+|   |--- Customer_Satisfaction <= 3.75
+|   |   |--- class: Medium
+|   |--- Customer_Satisfaction >  3.75
+|   |   |--- Customer_Satisfaction <= 3.95
+|   |   |   |--- Customer_Demand_Index <= 0.30
+|   |   |   |   |--- class: Medium
+|   |   |   |--- Customer_Demand_Index >  0.30
+|   |   |   |   |--- class: Fast
+|   |   |--- Customer_Satisfaction >  3.95
+|   |   |   |--- Warehouse_Utilization <= 35.30
+|   |   |   |   |--- class: Medium
+|   |   |   |--- Warehouse_Utilization >  35.30
+|   |   |   |   |--- class: Fast
+|--- Shipping_Distance_km >  526.40
+|   |--- Customer_Satisfaction <= 3.25
+|   |   |--- class: Slow
+|   |--- Customer_Satisfaction >  3.25
+|   |   |--- Customer_Satisfaction <= 4.05
+|   |   |   |--- Carbon_Emission_kg <= 20.58
+|   |   |   |   |--- class: Medium
+|   |   |   |--- Carbon_Emission_kg >  20.58
+|   |   |   |   |--- class: Slow
+|   |   |--- Customer_Satisfaction >  4.05
+|   |   |   |--- Shipping_Distance_km <= 997.40
+|   |   |   |   |--- class: Fast
+|   |   |   |--- Shipping_Distance_km >  997.40
+|   |   |   |   |--- class: Medium

@@ -1,0 +1,9 @@
+warehouse,route,hops,route_score,avg_distance_km,avg_logistics_cost,avg_delivery_days,traffic,weather,route_pressure
+WH-1,"['WH-1', 'ENTERPRISE-HUB']",1,918.7,745.7,733.07,4.03,Medium,Fog,918.7
+WH-2,"['WH-2', 'ENTERPRISE-HUB']",1,1032.05,732.99,717.94,4.02,High,Fog,1032.05
+WH-3,"['WH-3', 'ENTERPRISE-HUB']",1,838.93,749.04,737.75,3.99,Medium,Clear,838.93
+WH-4,"['WH-4', 'ENTERPRISE-HUB']",1,1035.05,796.68,771.57,4.19,Medium,Rain,1035.05
+WH-5,"['WH-5', 'ENTERPRISE-HUB']",1,854.82,777.11,756.46,4.09,Low,Fog,854.82
+WH-6,"['WH-6', 'ENTERPRISE-HUB']",1,1050.45,707.47,704.62,4.05,High,Rain,1050.45
+WH-7,"['WH-7', 'ENTERPRISE-HUB']",1,746.8,746.8,729.96,4.09,Low,Clear,746.8
+WH-8,"['WH-8', 'ENTERPRISE-HUB']",1,749.91,749.91,738.46,3.95,Low,Clear,749.91

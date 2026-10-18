@@ -1,0 +1,11 @@
+order_id,customer_id,warehouse,category,risk_score,risk_level,fraud_risk,return_probability,delivery_time
+1963,56595,WH-2,Home,91.96,High,1.0,0.21,8.0
+1137,54230,WH-4,Beauty,87.75,High,0.97,0.2,8.0
+1469,57316,WH-4,Beauty,87.54,High,0.99,0.34,6.0
+1355,50836,WH-2,Beauty,85.65,High,0.96,0.23,7.0
+1652,55028,WH-2,Toys,84.67,High,0.83,0.34,7.0
+1238,56004,WH-2,Beauty,83.24,High,0.92,0.13,7.0
+1537,52894,WH-1,Fashion,82.74,High,0.79,0.15,8.0
+1129,57326,WH-8,Toys,82.33,High,0.92,0.3,8.0
+1974,54880,WH-5,Toys,82.19,High,0.62,0.3,8.0
+1820,59677,WH-1,Books,81.44,High,0.97,0.14,8.0
